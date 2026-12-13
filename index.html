@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>მინამატას დაავადება | ტექნოგენური კატასტროფა</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+GO:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --background: #F4F1E9;
+    --surface: #FFFFFF;
+    --text: #252820;
+    --muted: #77776D;
+    --accent: #68745A;
+    --accent-dark: #46513C;
+    --brown: #A36F50;
+    --border: #DEDCD2;
+}
+
+body {
+    font-family: 'Fira GO', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.85;
+}
+
+header {
+    height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 9%;
+    background: var(--background);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--accent-dark);
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 27px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    transition: .25s;
+}
+
+nav a:hover {
+    color: var(--brown);
+}
+
+.hero {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    padding: 100px 10%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 25, 20, .88),
+            rgba(20, 25, 20, .35)
+        ),
+        url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=85');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.tag {
+    display: inline-block;
+    color: #E6DDC9;
+    border: 1px solid rgba(230, 221, 201, .6);
+    padding: 7px 17px;
+    margin-bottom: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 67px);
+    line-height: 1.3;
+    margin-bottom: 25px;
+    color: #FAF8F1;
+    font-weight: 700;
+}
+
+.hero h1 span {
+    color: #C5B99A;
+}
+
+.hero p {
+    color: #E2E0D8;
+    font-size: 17px;
+    max-width: 680px;
+    margin-bottom: 35px;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 27px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.button:hover {
+    background: var(--accent-dark);
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 100px 10%;
+}
+
+.content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-title {
+    font-size: 34px;
+    color: var(--text);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.section-title::before {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 3px;
+    background: var(--brown);
+    margin-bottom: 22px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 45px;
+    max-width: 800px;
+    font-size: 15px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    margin-bottom: 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: #A9AD9A;
+    transform: translateY(-3px);
+}
+
+.card h3 {
+    color: var(--accent-dark);
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #65665D;
+    font-size: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.number {
+    font-size: 48px;
+    color: var(--brown);
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.highlight {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.image {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    margin: 30px 0;
+    filter: saturate(.75);
+}
+
+.timeline {
+    border-left: 2px solid var(--accent);
+    padding-left: 30px;
+    margin: 40px 0;
+}
+
+.timeline-item {
+    margin-bottom: 38px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    background: var(--brown);
+    border-radius: 50%;
+    position: absolute;
+    left: -36px;
+    top: 12px;
+}
+
+.timeline-item h3 {
+    color: var(--accent-dark);
+    margin-bottom: 8px;
+}
+
+.method {
+    background: #E9E7DE;
+}
+
+.method .card {
+    background: #F9F8F3;
+}
+
+.conclusion {
+    background: #343C31;
+    color: white;
+}
+
+.conclusion .section-title {
+    color: #F5F1E8;
+}
+
+.conclusion .section-subtitle {
+    color: #C9C9BC;
+}
+
+.conclusion .card {
+    background: #424A3E;
+    border-color: #59614F;
+}
+
+.conclusion .card h3 {
+    color: #D4C5A4;
+}
+
+.conclusion .card p {
+    color: #E0DFD6;
+}
+
+.conclusion .grid .card {
+    background: #424A3E;
+}
+
+.conclusion .grid .card h3 {
+    color: #D4C5A4;
+}
+
+.conclusion .card p[style] {
+    color: #E5D7B8 !important;
+}
+
+.sources a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.sources a:hover {
+    color: var(--brown);
+}
+
+footer {
+    padding: 40px;
+    text-align: center;
+    background: #242920;
+    color: #C9C8BD;
+    font-size: 13px;
+}
+
+footer span {
+    color: #C5B99A;
+}
+
+@media(max-width: 850px) {
+    header {
+        height: auto;
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .hero {
+        padding: 80px 7%;
+        min-height: 600px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MINAMATA</div>
+
+    <nav>
+        <a href="#intro">შესავალი</a>
+        <a href="#history">ისტორია</a>
+        <a href="#causes">მიზეზები</a>
+        <a href="#effects">შედეგები</a>
+        <a href="#conclusion">დასკვნა</a>
+    </nav>
+</header>
+
+<!-- მთავარი გვერდი -->
+
+<div class="hero">
+    <div class="hero-content">
+
+        <div class="tag">გარემოსდაცვითი კვლევა • იაპონია • 1956</div>
+
+        <h1>
+            მინამატას დაავადება —
+            <span>ტექნოგენური კატასტროფა</span>
+            თუ უბრალოდ ავადმყოფობა?
+        </h1>
+
+        <p>
+            ერთი ქალაქის ტრაგედია, რომელმაც მსოფლიოს დაანახა,
+            თუ რამდენად მძიმე შეიძლება იყოს ადამიანის სამრეწველო
+            საქმიანობის გავლენა ბუნებასა და საზოგადოებაზე.
+        </p>
+
+        <a href="#intro" class="button">კვლევის გაცნობა →</a>
+
+    </div>
+</div>
+
+<!-- შესავალი -->
+
+<section id="intro">
+    <div class="content">
+
+        <h2 class="section-title">01. შესავალი და თემის აქტუალობა</h2>
+
+        <p class="section-subtitle">
+            რატომ არის მინამატას დაავადება მნიშვნელოვანი მაგალითი
+            თანამედროვე მსოფლიოსთვის?
+        </p>
+
+        <div class="card">
+            <h3>თემის მთავარი იდეა</h3>
+
+            <p>
+                თანამედროვე მსოფლიოში ტექნოლოგიური და სამრეწველო
+                განვითარება ადამიანების ცხოვრების პირობებს მნიშვნელოვნად
+                აუმჯობესებს, თუმცა მას ხშირად გარემოს დაბინძურება და
+                ეკოლოგიური პრობლემებიც ახლავს თან.
+            </p>
+
+            <br>
+
+            <p>
+                ფაბრიკა-ქარხნების მიერ წყალსა და ატმოსფეროში მოხვედრილი
+                მავნე ნივთიერებები საფრთხეს უქმნის როგორც ბუნებრივ
+                ეკოსისტემებს, ისე ადამიანის ჯანმრთელობას.
+            </p>
+
+            <br>
+
+            <p>
+                ამის ერთ-ერთი ყველაზე ცნობილი მაგალითია იაპონიაში,
+                ქალაქ მინამატაში მომხდარი ტრაგედია, რომელიც
+                სამრეწველო დაბინძურებამ გამოიწვია.
+            </p>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="number">1956</div>
+                <h3>დაავადების ოფიციალური აღმოჩენა</h3>
+                <p>
+                    იაპონიაში მინამატას დაავადება პირველად ოფიციალურად
+                    1956 წელს დაფიქსირდა.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="number">1968</div>
+                <h3>მიზეზის ოფიციალური აღიარება</h3>
+                <p>
+                    იაპონიის მთავრობამ დაავადების გამომწვევ მიზეზად
+                    სამრეწველო პროცესებთან დაკავშირებული მეთილვერცხლისწყლით
+                    დაბინძურება ოფიციალურად აღიარა.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- მეთოდოლოგია -->
+
+<section class="method" id="method">
+    <div class="content">
+
+        <h2 class="section-title">02. მეთოდოლოგია და წყაროები</h2>
+
+        <p class="section-subtitle">
+            კვლევის მომზადებისას გამოყენებული მიდგომები.
+        </p>
+
+        <div class="card">
+            <h3>კვლევის მეთოდები</h3>
+
+            <p>
+                აღნიშნული თემის შესასწავლად გამოყენებულია ისტორიული,
+                აღწერითი და შედარებითი კვლევის მეთოდები.
+                გაანალიზებულია მინამატას კატასტროფის ისტორია,
+                დაავადების გამომწვევი მიზეზები, ადამიანის ჯანმრთელობაზე
+                ზემოქმედება და გარემოსდაცვითი შედეგები.
+            </p>
+
+            <br>
+
+            <p>
+                ინფორმაციის მოსაძიებლად გამოყენებულია იაპონიის
+                გარემოს დაცვის სამინისტროს მასალები, საერთაშორისო
+                ორგანიზაციების ინფორმაცია და სამეცნიერო კვლევები.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ისტორია -->
+
+<section id="history">
+    <div class="content">
+
+        <h2 class="section-title">03. მინამატას კატასტროფის ისტორია</h2>
+
+        <p class="section-subtitle">
+            როგორ დაიწყო ერთ-ერთი ყველაზე ცნობილი ეკოლოგიური ტრაგედია?
+        </p>
+
+        <img
+            class="image"
+            src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1500&q=85"
+            alt="ზღვა და წყლის გარემო"
+        >
+
+        <div class="card">
+            <p>
+                მინამატა იაპონიის კუნძულ კიუშუზე მდებარე სანაპირო ქალაქია.
+                ქალაქის მოსახლეობის მნიშვნელოვანი ნაწილი თევზჭერასა
+                და ზღვის პროდუქტებზე იყო დამოკიდებული.
+            </p>
+
+            <br>
+
+            <p>
+                ქალაქში მოქმედებდა კომპანია Chisso, რომლის ქარხანაც
+                სხვადასხვა სამრეწველო პროდუქციას აწარმოებდა.
+                წარმოების პროცესში წარმოქმნილი დაბინძურებული წყალი
+                მინამატას ყურეში ხვდებოდა.
+            </p>
+
+            <br>
+
+            <p>
+                შედეგად, ზღვის გარემოში მოხვდა ვერცხლისწყლის შემცველი
+                დამაბინძურებელი ნივთიერებები, რომლებიც წყლის
+                ეკოსისტემაში დაგროვდა.
+            </p>
+
+            <br>
+
+            <p>
+                თევზებსა და სხვა ზღვის ორგანიზმებში დაგროვილი
+                მეთილვერცხლისწყალი საბოლოოდ ადამიანის ორგანიზმშიც
+                ხვდებოდა საკვების საშუალებით.
+            </p>
+        </div>
+
+        <h3 style="color:var(--light); margin:35px 0 20px;">
+            მნიშვნელოვანი ისტორიული მოვლენები
+        </h3>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <h3>1932 წელი — სამრეწველო წარმოება</h3>
+                <p>
+                    Chisso-ს ქარხანაში დაიწყო წარმოების პროცესი,
+                    რომელიც მოგვიანებით გარემოს ვერცხლისწყლით
+                    დაბინძურებას დაუკავშირდა.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>1956 წელი — დაავადების აღმოჩენა</h3>
+                <p>
+                    ოფიციალურად დაფიქსირდა უცნობი ნევროლოგიური
+                    დაავადება, რომელიც მოგვიანებით მინამატას
+                    დაავადების სახელით გახდა ცნობილი.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>1968 წელი — მიზეზის დადასტურება</h3>
+                <p>
+                    იაპონიის მთავრობამ ოფიციალურად დაადასტურა,
+                    რომ დაავადება სამრეწველო საქმიანობით გამოწვეულ
+                    მეთილვერცხლისწყლით მოწამვლას უკავშირდებოდა.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>შემდგომი წლები — გარემოსდაცვითი ცვლილებები</h3>
+                <p>
+                    დაიწყო დაბინძურების წინააღმდეგ ბრძოლა,
+                    დაზარალებულთა დახმარება და გარემოს აღდგენის
+                    ღონისძიებების განხორციელება.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- მიზეზები -->
+
+<section id="causes" class="method">
+    <div class="content">
+
+        <h2 class="section-title">04. დაავადების გამომწვევი მიზეზები</h2>
+
+        <p class="section-subtitle">
+            მინამატას დაავადება ჩვეულებრივი ინფექციური დაავადება არ არის.
+            ის ვერცხლისწყლის ორგანული ნაერთით მოწამვლის შედეგია.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>სამრეწველო დაბინძურება</h3>
+                <p>
+                    ქარხნის საწარმოო პროცესებთან დაკავშირებული
+                    ვერცხლისწყლის შემცველი ნარჩენები ზღვის გარემოში
+                    ხვდებოდა.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>მეთილვერცხლისწყალი</h3>
+                <p>
+                    წყლის ეკოსისტემაში ვერცხლისწყალი შეიძლება
+                    გარდაიქმნას მეთილვერცხლისწყლად — ძლიერ ტოქსიკურ
+                    ორგანულ ნაერთად.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>კვებითი ჯაჭვი</h3>
+                <p>
+                    დამაბინძურებელი ნივთიერება გროვდებოდა წყლის
+                    ორგანიზმებში და კვებითი ჯაჭვის გავლით
+                    ადამიანის ორგანიზმშიც ხვდებოდა.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h3>როგორ ხვდებოდა შხამი ადამიანის ორგანიზმში?</h3>
+
+            <p style="text-align:center; font-size:18px; color:var(--light);">
+                სამრეწველო ნარჩენები → ზღვის დაბინძურება →
+                თევზები და ზღვის პროდუქტები → ადამიანი
+            </p>
+
+            <br>
+
+            <p>
+                მეთილვერცხლისწყალი განსაკუთრებით საშიშია ნერვული
+                სისტემისთვის. ის ორგანიზმში მოხვედრის შემდეგ
+                აზიანებს ტვინსა და ნერვულ ქსოვილებს.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- სიმპტომები -->
+
+<section id="effects">
+    <div class="content">
+
+        <h2 class="section-title">05. გავლენა ადამიანის ჯანმრთელობაზე</h2>
+
+        <p class="section-subtitle">
+            მეთილვერცხლისწყლით მოწამვლამ ადამიანებში მძიმე
+            ნევროლოგიური და ფიზიკური დარღვევები გამოიწვია.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>ნერვული სისტემის დაზიანება</h3>
+                <p>
+                    ტვინისა და ნერვული სისტემის დაზიანება,
+                    რაც ადამიანის ყოველდღიურ საქმიანობას
+                    მნიშვნელოვნად ართულებს.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>მოძრაობის დარღვევა</h3>
+                <p>
+                    წონასწორობის დაკარგვა, კოორდინაციის დარღვევა
+                    და მოძრაობის გაძნელება.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>მხედველობისა და სმენის პრობლემები</h3>
+                <p>
+                    მხედველობის ველის შევიწროება და სმენის
+                    დარღვევები.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>მეტყველების დარღვევა</h3>
+                <p>
+                    ზოგიერთ დაზარალებულს აღენიშნებოდა მეტყველებისა
+                    და ყლაპვის გაძნელება.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>თანდაყოლილი მინამატას დაავადება</h3>
+                <p>
+                    დედის ორგანიზმში არსებული მეთილვერცხლისწყალი
+                    პლაცენტის გავლით ნაყოფზეც მოქმედებდა,
+                    რაც ბავშვებში მძიმე განვითარების დარღვევებს იწვევდა.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>ფსიქოლოგიური და სოციალური შედეგები</h3>
+                <p>
+                    დაზარალებულები განიცდიდნენ სოციალურ იზოლაციას,
+                    დისკრიმინაციასა და ეკონომიკურ სირთულეებს.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- გარემოზე გავლენა -->
+
+<section class="method" id="environment">
+    <div class="content">
+
+        <h2 class="section-title">06. ეკოლოგიური შედეგები</h2>
+
+        <div class="card">
+
+            <h3>ზღვის ეკოსისტემის დაბინძურება</h3>
+
+            <p>
+                მინამატას ყურეში მოხვედრილმა დამაბინძურებელმა
+                ნივთიერებებმა მნიშვნელოვანი ზიანი მიაყენა ზღვის
+                ეკოსისტემას.
+            </p>
+
+            <br>
+
+            <p>
+                დაბინძურებული წყლის ორგანიზმებში ტოქსიკური ნივთიერებების
+                დაგროვებამ დაარღვია ბუნებრივი კვებითი ჯაჭვი.
+                საფრთხე შეექმნა თევზებს, ფრინველებსა და სხვა ცოცხალ
+                ორგანიზმებს.
+            </p>
+
+            <br>
+
+            <p>
+                ამ შემთხვევამ ნათლად აჩვენა, რომ ერთი საწარმოს
+                საქმიანობით გამოწვეულმა დაბინძურებამ შეიძლება
+                მთელი ეკოსისტემა დააზიანოს.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>სოციალურ-ეკონომიკური შედეგები</h3>
+
+            <p>
+                კატასტროფამ მძიმე დარტყმა მიაყენა ადგილობრივ მოსახლეობას.
+                მეთევზეებმა დაკარგეს შემოსავლის მნიშვნელოვანი წყარო,
+                დაზარალებულ ოჯახებს კი ჯანმრთელობისა და სოციალური
+                პრობლემების გადალახვა მოუწიათ.
+            </p>
+
+            <br>
+
+            <p>
+                გაიზარდა სახელმწიფოსა და საზოგადოების პასუხისმგებლობა
+                გარემოს დაცვის, სამრეწველო უსაფრთხოებისა და
+                დაზარალებულთა დახმარების მიმართულებით.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- დასკვნა -->
+
+<section id="conclusion" class="conclusion">
+    <div class="content">
+
+        <h2 class="section-title">07. დასკვნა და რეკომენდაციები</h2>
+
+        <div class="card">
+
+            <h3>დასკვნა</h3>
+
+            <p>
+                მინამატას დაავადება არ ყოფილა უბრალოდ ბუნებრივი
+                წარმოშობის ავადმყოფობა. ის ადამიანის სამრეწველო
+                საქმიანობით გამოწვეული ტექნოგენური კატასტროფის
+                შედეგია.
+            </p>
+
+            <br>
+
+            <p>
+                ამ ტრაგედიამ დაამტკიცა, რომ ეკონომიკური განვითარება
+                გარემოს დაცვისა და ადამიანის ჯანმრთელობის ხარჯზე
+                არ უნდა მიმდინარეობდეს.
+            </p>
+
+            <br>
+
+            <p>
+                ბუნებრივი რესურსების არასწორი გამოყენება და
+                სამრეწველო ნარჩენების უკონტროლო ჩაშვება შეიძლება
+                არა მხოლოდ გარემოს, არამედ მომავალი თაობების
+                ჯანმრთელობასაც დაემუქროს.
+            </p>
+
+        </div>
+
+        <h3 style="color:var(--light); margin:35px 0 20px;">
+            აუცილებელი რეკომენდაციები
+        </h3>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>01. კონტროლი</h3>
+                <p>
+                    საწარმოო ნარჩენების მკაცრი კონტროლი
+                    და რეგულარული შემოწმება.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>02. ეკოლოგიური ტექნოლოგიები</h3>
+                <p>
+                    უსაფრთხო და ნაკლებად დამაბინძურებელი
+                    ტექნოლოგიების დანერგვა.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>03. მონიტორინგი</h3>
+                <p>
+                    წყლისა და ნიადაგის ხარისხის მუდმივი
+                    მონიტორინგი.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>04. საზოგადოების ინფორმირება</h3>
+                <p>
+                    მოსახლეობის ცნობიერების ამაღლება
+                    გარემოსდაცვით საკითხებზე.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card" style="text-align:center; margin-top:35px;">
+            <h3>მთავარი გზავნილი</h3>
+
+            <p style="font-size:21px; color:var(--light);">
+                „ბუნების დაცვა ადამიანის სიცოცხლისა
+                და მომავალი თაობების დაცვაა.“
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ლიტერატურა -->
+
+<section id="sources">
+    <div class="content">
+
+        <h2 class="section-title">08. გამოყენებული ლიტერატურა</h2>
+
+        <p class="section-subtitle">
+            კვლევის მომზადებისას გამოყენებული საინფორმაციო
+            და სამეცნიერო წყაროები.
+        </p>
+
+        <div class="card sources">
+
+            <h3>1. იაპონიის გარემოს დაცვის სამინისტრო</h3>
+
+            <p>
+                მინამატას დაავადების ისტორია და ოფიციალური
+                ინფორმაცია.
+            </p>
+
+            <a href="https://www.env.go.jp/en/chemi/hs/minamata2002/"
+               target="_blank">
+                ოფიციალური წყაროს ნახვა →
+            </a>
+
+        </div>
+
+        <div class="card sources">
+
+            <h3>2. მსოფლიო ჯანდაცვის ორგანიზაცია (WHO)</h3>
+
+            <p>
+                ვერცხლისწყლის გავლენა ადამიანის ჯანმრთელობაზე.
+            </p>
+
+            <a href="https://www.who.int/news-room/fact-sheets/detail/mercury-and-health"
+               target="_blank">
+                სამეცნიერო ინფორმაციის ნახვა →
+            </a>
+
+        </div>
+
+        <div class="card sources">
+
+            <h3>3. Minamata Disease Municipal Museum</h3>
+
+            <p>
+                მინამატას დაავადების ისტორია და ისტორიული მასალები.
+            </p>
+
+            <a href="https://www.minamata195651.jp/english/"
+               target="_blank">
+                მუზეუმის ვებგვერდი →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>
+        მინამატას დაავადება | გარემოსდაცვითი კვლევა
+    </p>
+
+    <p>
+        მომზადებულია სასწავლო პროექტის ფარგლებში
+    </p>
+
+    <p style="margin-top:10px;">
+        © 2026 <span>Minamata Project</span>
+    </p>
+</footer>
+
+</body>
+</html>
